@@ -1,0 +1,13 @@
+{
+  "title": "Lagos wetland, mangrove and lagoon loss to land reclamation: land-cover mapping of Lagos State, 2014-2025",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Asikpo, Albert Atta",
+      "orcid": "0009-0004-0541-1076"
+    }
+  ],
+  "description": "Random Forest land-cover maps of Lagos State, Nigeria, for 2014 and 2025 from Landsat 8/9 imagery in Google Earth Engine (95.5 % and 86.8 % overall accuracy), and a pixel-by-pixel comparison of the two. About 290 km² became built-up land or sand fill between 2014 and 2025, including about 33 km² of wetland and mangrove. Results are first estimates pending independent validation. Includes Earth Engine scripts, exported maps, accuracy points, class areas and figures. Story map: https://storymaps.arcgis.com/stories/ffafbbe317ca40dd8478cdd1a879a65b",
+  "license": "MIT",
+  "keywords": ["land reclamation", "wetlands", "mangroves", "land-cover change", "Random Forest", "Google Earth Engine", "Landsat", "Lagos", "Nigeria", "urban flooding"]
+}
