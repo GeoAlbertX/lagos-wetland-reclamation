@@ -102,7 +102,7 @@ order = [4, 3, 5, 6, 2, 1]
 ax.legend(handles=[Patch(color=CHG_COLOURS[k], label=CHG_NAMES[k]) for k in order], loc="upper center",
           bbox_to_anchor=(0.5, -0.2), ncol=3, frameon=True, fontsize=10)
 ax.text(0.0, -0.48, "Pixel-by-pixel comparison of the 2014 and 2025 Random Forest maps (Landsat, 30 m). "
-        "Provisional, pending independent validation. Atta Albert, 2026.",
+        "Provisional, pending independent validation. Asikpo A. Albert, 2026.",
         transform=ax.transAxes, fontsize=8, color="#444444", va="top")
 fig.savefig(out_dir / "change_2014_2025.png", dpi=200, bbox_inches="tight", facecolor="white")
 plt.close(fig)

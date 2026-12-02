@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658033.svg)](https://doi.org/10.5281/zenodo.24658033)
 
-Atta Albert · Research in progress · Google Earth Engine, Landsat, Sentinel-2, Random Forest, Python
+Asikpo A. Albert · Research in progress · Google Earth Engine, Landsat, Sentinel-2, Random Forest, Python
 
 **Keywords:** land reclamation, wetland loss, mangroves, dredging, flood storage, land-use change, Random Forest, Google Earth Engine, Lagos Lagoon, urban flooding
 
