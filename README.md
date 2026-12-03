@@ -1,6 +1,8 @@
 # Lost wetlands, land reclamation and flood storage in Lagos (1986–2050)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658033.svg)](https://doi.org/10.5281/zenodo.24658033)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658033.svg)](https://doi.org/10.5281/zenodo.24658033) [![Preprint](https://img.shields.io/badge/EarthArXiv-preprint-blue)](https://doi.org/10.31223/X5Z82M)
+
+**Preprint:** Asikpo, A. Albert (2026). *Wetland and mangrove loss to built-up land and sand fill in Lagos State, Nigeria, 2014–2025: a first Random Forest estimate from Landsat 8/9.* EarthArXiv. https://doi.org/10.31223/X5Z82M (not yet peer-reviewed)
 
 Asikpo A. Albert · Research in progress · Google Earth Engine, Landsat, Sentinel-2, Random Forest, Python
 
@@ -91,6 +93,14 @@ All data are free.
 - [ ] Feedback-loop analysis
 - [ ] 2050 scenarios
 - [ ] Results and discussion
+
+## How to cite
+
+For the findings, cite the preprint:
+
+> Asikpo, A. Albert (2026). Wetland and mangrove loss to built-up land and sand fill in Lagos State, Nigeria, 2014–2025: a first Random Forest estimate from Landsat 8/9. *EarthArXiv* (preprint). https://doi.org/10.31223/X5Z82M
+
+For the code and data, cite the Zenodo archive: https://doi.org/10.5281/zenodo.24658033 (see [CITATION.cff](CITATION.cff)).
 
 ## Key references
 
