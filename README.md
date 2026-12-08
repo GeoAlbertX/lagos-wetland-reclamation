@@ -4,6 +4,8 @@
 
 **Preprint:** Asikpo, A. Albert (2026). *Wetland and mangrove loss to built-up land and sand fill in Lagos State, Nigeria, 2014–2025: a first Random Forest estimate from Landsat 8/9.* EarthArXiv. https://doi.org/10.31223/X5Z82M (not yet peer-reviewed)
 
+**Interactive map (Earth Engine App):** compare 2014 and 2025 with a slider and see where wetland and water became built-up land or sand fill: https://shining-rampart-514608-s9.projects.earthengine.app/view/lagos-wetland-change
+
 Asikpo A. Albert · Research in progress · Google Earth Engine, Landsat, Sentinel-2, Random Forest, Python
 
 **Keywords:** land reclamation, wetland loss, mangroves, dredging, flood storage, land-use change, Random Forest, Google Earth Engine, Lagos Lagoon, urban flooding
