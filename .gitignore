@@ -11,3 +11,4 @@ exports/raw/
 .DS_Store
 Thumbs.db
 .vscode/
+data/boundaries/geoBoundaries-NGA-ADM1_simplified.geojson

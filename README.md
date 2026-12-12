@@ -4,6 +4,8 @@
 
 **Preprint:** Asikpo, A. Albert (2026). *Wetland and mangrove loss to built-up land and sand fill in Lagos State, Nigeria, 2014–2025: a first Random Forest estimate from Landsat 8/9.* EarthArXiv. https://doi.org/10.31223/X5Z82M (not yet peer-reviewed)
 
+**Interactive web map (Folium, GitHub Pages):** https://geoalbertx.github.io/lagos-wetland-reclamation/
+
 **Interactive map (Earth Engine App):** compare 2014 and 2025 with a slider and see where wetland and water became built-up land or sand fill: https://shining-rampart-514608-s9.projects.earthengine.app/view/lagos-wetland-change
 
 Asikpo A. Albert · Research in progress · Google Earth Engine, Landsat, Sentinel-2, Random Forest, Python
@@ -81,6 +83,37 @@ All data are free.
 - Elevation models were acquired between 2010 and 2015, so ground level before filling has to be approximated for areas filled earlier.
 - Landsat 7 images after 2003 have scan-line gaps and are used only to fill gaps in composites.
 - A joint rainfall–tide flood analysis would need tide-gauge records that are not freely available.
+
+## Python package: how to run
+
+The [`lagos_wetland`](lagos_wetland/) package reproduces the map statistics and the web map from the exported GeoTIFFs in [`results/data`](results/data), with no Earth Engine account needed.
+
+```bash
+pip install -r requirements.txt
+
+B=data/boundaries/lagos_state_geoboundaries.geojson   # Lagos State outline (geoBoundaries, CC BY 4.0)
+
+# Area of each class in 2025 (km², true pixel area on the EPSG:4326 grid)
+python -m lagos_wetland areas results/data/lagos_landcover_2025.tif $B
+
+# 2014 -> 2025 change matrix and land that became built-up or sand fill
+python -m lagos_wetland change results/data/lagos_landcover_2014.tif results/data/lagos_landcover_2025.tif $B
+
+# Interactive Folium web map (writes docs/index.html, served by GitHub Pages)
+python -m lagos_wetland webmap results/data/lagos_landcover_2014.tif results/data/lagos_landcover_2025.tif $B docs
+
+# Tests (synthetic maps, no download needed)
+python -m unittest discover -s tests -v
+```
+
+| Module | What it does |
+|---|---|
+| `io.py` | Reads the land-cover GeoTIFFs and the Lagos boundary, and masks pixels outside Lagos (they are stored as 0) |
+| `stats.py` | Class areas, from–to change matrix and conversion to built-up or sand fill, using each pixel's true area by latitude |
+| `olofsson.py` | Stratified area estimate with a 95 % confidence interval (Olofsson et al. 2014), used by the validation |
+| `webmap.py` | Self-contained Folium map: 2014 and 2025 land cover, three change layers, boundary, legend |
+
+The package gives 38.9 km² of wetland/mangrove and 12.2 km² of open water becoming built-up or sand fill on the exported maps, matching the Earth Engine figures for the same maps. The preprint's ~33 km² comes from the in-script change table (a slightly different 2025 training split). The stratified validation will give the final estimate with a confidence interval.
 
 ## Progress
 
