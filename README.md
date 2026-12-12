@@ -121,6 +121,10 @@ The package gives 38.9 km² of wetland/mangrove and 12.2 km² of open water beco
 - [x] Earth Engine classification script
 - [x] Training data and land-cover map for 2025 (267 points; 86.8 % overall accuracy)
 - [x] Land-cover map for 2014 (95.5 % overall accuracy) and first 2014 → 2025 change table ([results](results/2014_map_and_change.md))
+- [x] Runoff screening, SCS Curve Number ([runoff](runoff/results_2026-12-11.md))
+- [x] Independent Sentinel-2 check of the 2025 map ([sentinel2_check](sentinel2_check/results_2026-12-12.md))
+- [x] Urban heat: Landsat surface temperature 2014 vs 2025. Filled wetland warmed about 2.7 °C more than intact wetland ([urban_heat](urban_heat/results_2026-12-12.md))
+- [x] Python package, tests and Folium web map ([lagos_wetland](lagos_wetland/))
 - [ ] Land-cover maps for 1986 and 2000
 - [ ] Accuracy assessment and area estimates
 - [ ] Change detection and dating of fill
