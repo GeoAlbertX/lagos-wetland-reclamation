@@ -83,3 +83,39 @@ class TestOlofsson(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestStac(unittest.TestCase):
+    def test_cog_and_catalogue(self):
+        import json, tempfile
+        from pathlib import Path
+        from lagos_wetland.stac import NODATA, build_stac, is_cog
+        import rasterio
+        rng = np.random.default_rng(0)
+        a = make(rng.integers(0, 5, (600, 700)))
+        b = make(rng.integers(0, 5, (600, 700)))
+        mask = np.ones(a.shape, bool); mask[:50] = False
+        with tempfile.TemporaryDirectory() as d:
+            maps = [dict(year=y, landcover=lc, mask=mask, start=f"{y-1}-11-01T00:00:00Z",
+                         end=f"{y}-03-31T23:59:59Z", accuracy="90 %") for y, lc in ((2014, a), (2025, b))]
+            cat = build_stac(maps, None, d)
+            root = Path(d)
+            self.assertEqual(json.loads(cat.read_text())["type"], "Catalog")
+            coll = json.loads((root / "lagos-landcover" / "collection.json").read_text())
+            self.assertEqual(len([l for l in coll["links"] if l["rel"] == "item"]), 2)
+            # every relative link resolves to a file
+            for js in root.rglob("*.json"):
+                obj = json.loads(js.read_text())
+                for l in obj["links"]:
+                    if not l["href"].startswith("http"):
+                        self.assertTrue((js.parent / l["href"]).resolve().exists(), (js, l["href"]))
+                for asset in obj.get("assets", {}).values():
+                    self.assertTrue((js.parent / asset["href"]).resolve().exists())
+            tif = root / "lagos-landcover" / "lagos-landcover-2014" / "lagos-landcover-2014.tif"
+            self.assertTrue(is_cog(tif))
+            with rasterio.open(tif) as src:
+                data = src.read(1)
+                self.assertEqual(src.nodata, NODATA)
+                self.assertTrue((data[:50] == NODATA).all())
+                np.testing.assert_array_equal(data[50:], a.data[50:])
+                self.assertIn(1, src.colormap(1))

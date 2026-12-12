@@ -1,0 +1,34 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.0.0",
+  "id": "lagos-wetland-reclamation",
+  "title": "Lagos wetland reclamation: open geospatial data",
+  "description": "STAC catalogue for the Lagos wetland-loss study by Asikpo A. Albert. Data are Cloud-Optimized GeoTIFFs.",
+  "links": [
+    {
+      "rel": "root",
+      "href": "./catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "child",
+      "href": "./lagos-landcover/collection.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5281/zenodo.24658032",
+      "title": "Zenodo archive (latest version)"
+    },
+    {
+      "rel": "related",
+      "href": "https://doi.org/10.31223/X5Z82M",
+      "title": "EarthArXiv preprint"
+    },
+    {
+      "rel": "license",
+      "href": "https://opensource.org/license/mit",
+      "title": "MIT licence"
+    }
+  ]
+}

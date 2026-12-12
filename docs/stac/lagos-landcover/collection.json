@@ -1,0 +1,129 @@
+{
+  "type": "Collection",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/classification/v2.0.0/schema.json"
+  ],
+  "id": "lagos-landcover",
+  "title": "Lagos State land cover, 2014 and 2025",
+  "description": "30 m land-cover maps of Lagos State, Nigeria (water, wetland/mangrove, other vegetation, built-up, bare sand/fill) from Landsat 8/9 and Random Forest in Google Earth Engine, used to measure wetland loss to land reclamation. Pixels outside Lagos State are nodata (255).",
+  "keywords": [
+    "land cover",
+    "wetlands",
+    "mangroves",
+    "land reclamation",
+    "Lagos",
+    "Nigeria",
+    "Landsat"
+  ],
+  "license": "MIT",
+  "providers": [
+    {
+      "name": "Asikpo A. Albert",
+      "roles": [
+        "producer",
+        "processor",
+        "licensor"
+      ],
+      "url": "https://github.com/GeoAlbertX/lagos-wetland-reclamation"
+    }
+  ],
+  "extent": {
+    "spatial": {
+      "bbox": [
+        [
+          2.7062646249384708,
+          6.371929973316591,
+          4.348295132780544,
+          6.707181237349996
+        ]
+      ]
+    },
+    "temporal": {
+      "interval": [
+        [
+          "2013-11-01T00:00:00Z",
+          "2025-03-31T23:59:59Z"
+        ]
+      ]
+    }
+  },
+  "summaries": {
+    "gsd": [
+      30
+    ],
+    "platform": [
+      "landsat-8",
+      "landsat-9"
+    ],
+    "classification:classes": [
+      {
+        "value": 0,
+        "name": "water",
+        "description": "Water",
+        "color_hint": "1F78B4"
+      },
+      {
+        "value": 1,
+        "name": "wetland_mangrove",
+        "description": "Wetland / mangrove",
+        "color_hint": "33A02C"
+      },
+      {
+        "value": 2,
+        "name": "other_vegetation",
+        "description": "Other vegetation",
+        "color_hint": "B2DF8A"
+      },
+      {
+        "value": 3,
+        "name": "built-up",
+        "description": "Built-up",
+        "color_hint": "E31A1C"
+      },
+      {
+        "value": 4,
+        "name": "bare_sand_fill",
+        "description": "Bare sand / fill",
+        "color_hint": "FDBF6F"
+      }
+    ]
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "parent",
+      "href": "../catalog.json",
+      "type": "application/json"
+    },
+    {
+      "rel": "item",
+      "href": "./lagos-landcover-2014/lagos-landcover-2014.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "item",
+      "href": "./lagos-landcover-2025/lagos-landcover-2025.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "cite-as",
+      "href": "https://doi.org/10.5281/zenodo.24658032",
+      "title": "Zenodo archive (latest version)"
+    },
+    {
+      "rel": "related",
+      "href": "https://doi.org/10.31223/X5Z82M",
+      "title": "EarthArXiv preprint"
+    },
+    {
+      "rel": "license",
+      "href": "https://opensource.org/license/mit",
+      "title": "MIT licence"
+    }
+  ]
+}

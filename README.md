@@ -6,6 +6,8 @@
 
 **Interactive web map (Folium, GitHub Pages):** https://geoalbertx.github.io/lagos-wetland-reclamation/
 
+**Open data (STAC catalogue, Cloud-Optimized GeoTIFFs):** https://geoalbertx.github.io/lagos-wetland-reclamation/stac/catalog.json · [browse it in STAC Browser](https://radiantearth.github.io/stac-browser/#/external/geoalbertx.github.io/lagos-wetland-reclamation/stac/catalog.json)
+
 **Interactive map (Earth Engine App):** compare 2014 and 2025 with a slider and see where wetland and water became built-up land or sand fill: https://shining-rampart-514608-s9.projects.earthengine.app/view/lagos-wetland-change
 
 Asikpo A. Albert · Research in progress · Google Earth Engine, Landsat, Sentinel-2, Random Forest, Python
@@ -102,6 +104,9 @@ python -m lagos_wetland change results/data/lagos_landcover_2014.tif results/dat
 # Interactive Folium web map (writes docs/index.html, served by GitHub Pages)
 python -m lagos_wetland webmap results/data/lagos_landcover_2014.tif results/data/lagos_landcover_2025.tif $B docs
 
+# Cloud-Optimized GeoTIFFs + STAC catalogue (writes docs/stac/, served by GitHub Pages)
+python -m lagos_wetland stac results/data/lagos_landcover_2014.tif results/data/lagos_landcover_2025.tif $B docs/stac
+
 # Tests (synthetic maps, no download needed)
 python -m unittest discover -s tests -v
 ```
@@ -112,6 +117,7 @@ python -m unittest discover -s tests -v
 | `stats.py` | Class areas, from–to change matrix and conversion to built-up or sand fill, using each pixel's true area by latitude |
 | `olofsson.py` | Stratified area estimate with a 95 % confidence interval (Olofsson et al. 2014), used by the validation |
 | `webmap.py` | Self-contained Folium map: 2014 and 2025 land cover, three change layers, boundary, legend |
+| `stac.py` | Cloud-Optimized GeoTIFFs (DEFLATE, 512 px tiles, mode overviews, colour table, nodata 255 outside Lagos) and a self-contained **STAC 1.0** catalogue (projection, raster and classification extensions), validated with PySTAC |
 
 The package gives 38.9 km² of wetland/mangrove and 12.2 km² of open water becoming built-up or sand fill on the exported maps, matching the Earth Engine figures for the same maps. The preprint's ~33 km² comes from the in-script change table (a slightly different 2025 training split). The stratified validation will give the final estimate with a confidence interval.
 
@@ -125,6 +131,7 @@ The package gives 38.9 km² of wetland/mangrove and 12.2 km² of open water beco
 - [x] Independent Sentinel-2 check of the 2025 map ([sentinel2_check](sentinel2_check/results_2026-12-12.md))
 - [x] Urban heat: Landsat surface temperature 2014 vs 2025. Filled wetland warmed about 2.7 °C more than intact wetland ([urban_heat](urban_heat/results_2026-12-12.md))
 - [x] Python package, tests and Folium web map ([lagos_wetland](lagos_wetland/))
+- [x] Maps published as Cloud-Optimized GeoTIFFs with a STAC catalogue ([docs/stac](docs/stac/catalog.json))
 - [ ] Land-cover maps for 1986 and 2000
 - [ ] Accuracy assessment and area estimates
 - [ ] Change detection and dating of fill
