@@ -1,8 +1,10 @@
 # Lost wetlands, land reclamation and flood storage in Lagos (1986–2050)
 
-[![tests](https://github.com/GeoAlbertX/lagos-wetland-reclamation/actions/workflows/tests.yml/badge.svg)](https://github.com/GeoAlbertX/lagos-wetland-reclamation/actions/workflows/tests.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658032.svg)](https://doi.org/10.5281/zenodo.24658032) [![Preprint](https://img.shields.io/badge/EarthArXiv-preprint-blue)](https://doi.org/10.31223/X5Z82M)
+[![tests](https://github.com/GeoAlbertX/lagos-wetland-reclamation/actions/workflows/tests.yml/badge.svg)](https://github.com/GeoAlbertX/lagos-wetland-reclamation/actions/workflows/tests.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658032.svg)](https://doi.org/10.5281/zenodo.24658032) [![Preprint](https://img.shields.io/badge/EarthArXiv-preprint-blue)](https://doi.org/10.31223/X5Z82M) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/GeoAlbertX/lagos-wetland-reclamation/blob/main/notebooks/reproduce_lagos_results.ipynb)
 
 **Preprint:** Asikpo, A. Albert (2026). *Wetland and mangrove loss to built-up land and sand fill in Lagos State, Nigeria, 2014–2025: a first Random Forest estimate from Landsat 8/9.* EarthArXiv. https://doi.org/10.31223/X5Z82M (not yet peer-reviewed)
+
+**Reproduce the results in your browser (Google Colab, nothing to install):** [notebooks/reproduce_lagos_results.ipynb](notebooks/reproduce_lagos_results.ipynb)
 
 **Interactive web map (Folium, GitHub Pages):** https://geoalbertx.github.io/lagos-wetland-reclamation/
 
@@ -132,6 +134,8 @@ The package gives 38.9 km² of wetland/mangrove and 12.2 km² of open water beco
 - [x] Urban heat: Landsat surface temperature 2014 vs 2025. Filled wetland warmed about 2.7 °C more than intact wetland ([urban_heat](urban_heat/results_2026-12-12.md))
 - [x] Python package, tests and Folium web map ([lagos_wetland](lagos_wetland/))
 - [x] Maps published as Cloud-Optimized GeoTIFFs with a STAC catalogue ([docs/stac](docs/stac/catalog.json))
+- [x] Sentinel-1 flood frequency, rainy seasons 2020–2025: reclaimed wetland still floods, about 4× the rate of other newly built land ([flood_s1](flood_s1/results_2026-12-12.md))
+- [x] Colab notebook that reproduces the main results in the browser ([notebooks](notebooks/reproduce_lagos_results.ipynb))
 - [ ] Land-cover maps for 1986 and 2000
 - [ ] Accuracy assessment and area estimates
 - [ ] Change detection and dating of fill
