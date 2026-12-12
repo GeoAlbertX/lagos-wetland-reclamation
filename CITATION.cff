@@ -5,17 +5,13 @@ authors:
   - family-names: Asikpo
     given-names: A. Albert
     orcid: "https://orcid.org/0009-0004-0541-1076"
-version: 1.0.0
-date-released: 2026-11-29
+version: 1.1.0
+date-released: 2026-12-12
 license: MIT
 repository-code: "https://github.com/GeoAlbertX/lagos-wetland-reclamation"
 url: "https://storymaps.arcgis.com/stories/ffafbbe317ca40dd8478cdd1a879a65b"
 abstract: >-
-  Random Forest land-cover maps of Lagos State, Nigeria, for 2014 and 2025 from
-  Landsat 8/9 imagery in Google Earth Engine (95.5 % and 86.8 % overall accuracy),
-  and a pixel-by-pixel comparison of the two. About 290 km2 became built-up land
-  or sand fill between 2014 and 2025, including about 33 km2 of wetland and
-  mangrove. Results are first estimates pending independent validation.
+  Random Forest land-cover maps of Lagos State, Nigeria, for 2014 and 2025 from Landsat 8/9 imagery in Google Earth Engine (95.5 % and 86.8 % overall accuracy), and a pixel-by-pixel comparison of the two. About 290 km2 became built-up land or sand fill between 2014 and 2025, including about 33 km2 of wetland and mangrove. Version 1.1.0 adds an independent Sentinel-2 check (82 % agreement), SCS Curve Number runoff screening, a Landsat surface-temperature (urban heat) analysis, the tested Python package lagos_wetland (area statistics, Olofsson stratified estimator, Folium web map) and an interactive web map. Results are first estimates pending independent stratified validation.
 keywords:
   - land reclamation
   - wetlands
@@ -27,3 +23,6 @@ keywords:
   - Lagos
   - Nigeria
   - urban flooding
+  - urban heat
+  - Sentinel-2
+  - Python

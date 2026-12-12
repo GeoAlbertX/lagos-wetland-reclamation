@@ -1,6 +1,6 @@
 # Lost wetlands, land reclamation and flood storage in Lagos (1986–2050)
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658033.svg)](https://doi.org/10.5281/zenodo.24658033) [![Preprint](https://img.shields.io/badge/EarthArXiv-preprint-blue)](https://doi.org/10.31223/X5Z82M)
+[![tests](https://github.com/GeoAlbertX/lagos-wetland-reclamation/actions/workflows/tests.yml/badge.svg)](https://github.com/GeoAlbertX/lagos-wetland-reclamation/actions/workflows/tests.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24658033.svg)](https://doi.org/10.5281/zenodo.24658033) [![Preprint](https://img.shields.io/badge/EarthArXiv-preprint-blue)](https://doi.org/10.31223/X5Z82M)
 
 **Preprint:** Asikpo, A. Albert (2026). *Wetland and mangrove loss to built-up land and sand fill in Lagos State, Nigeria, 2014–2025: a first Random Forest estimate from Landsat 8/9.* EarthArXiv. https://doi.org/10.31223/X5Z82M (not yet peer-reviewed)
 
