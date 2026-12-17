@@ -12,3 +12,7 @@ exports/raw/
 Thumbs.db
 .vscode/
 data/boundaries/geoBoundaries-NGA-ADM1_simplified.geojson
+
+# Large or regenerable outputs
+ai_demo/data/
+flood_s1/openeo_output/

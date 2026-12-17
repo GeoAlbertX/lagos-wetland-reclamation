@@ -14,7 +14,7 @@
 
 Asikpo A. Albert · Research in progress · Google Earth Engine, Landsat, Sentinel-2, Random Forest, Python
 
-**Keywords:** land reclamation, wetland loss, mangroves, dredging, flood storage, land-use change, Random Forest, Google Earth Engine, Lagos Lagoon, urban flooding
+**Keywords:** land reclamation, wetland loss, mangroves, dredging, flood storage, land-use change, Random Forest, convolutional neural network, Google Earth Engine, openEO, Copernicus, Lagos Lagoon, urban flooding
 
 **Status:** first 2025 land-cover map complete (86.8 % overall accuracy, kappa 0.83; see [results/2025_first_map.md](results/2025_first_map.md)). Maps for earlier years and the change analysis are under way.
 
@@ -79,7 +79,7 @@ All data are free.
 
 - **Random Forest** classification of every land-cover map, with variable importance reported.
 - **Neural-network land-change modelling** for the 2050 scenarios.
-- **Optional deep-learning comparison** (U-Net) on the 10 m Sentinel-2 years, to see whether it separates sand fill from built-up land better than Random Forest.
+- **Deep-learning comparison (done):** a small convolutional neural network (PyTorch) on 150 m × 150 m Sentinel-2 patches around the 267 training pins, tested against Random Forest with 10 × 5-fold and spatial cross-validation and McNemar tests. The CNN (83.1 %) equals a Random Forest given the same neighbourhood information (83.5 %, p = 0.91); both beat a single-pixel Random Forest (79.6 %), and the CNN is best on built-up and sand fill ([ai_demo](ai_demo/results.md)).
 
 ## Limitations
 
@@ -136,6 +136,8 @@ The package gives 38.9 km² of wetland/mangrove and 12.2 km² of open water beco
 - [x] Maps published as Cloud-Optimized GeoTIFFs with a STAC catalogue ([docs/stac](docs/stac/catalog.json))
 - [x] Sentinel-1 flood frequency, rainy seasons 2020–2025: reclaimed wetland still floods, about 4× the rate of other newly built land ([flood_s1](flood_s1/results_2026-12-12.md))
 - [x] Colab notebook that reproduces the main results in the browser ([notebooks](notebooks/reproduce_lagos_results.ipynb))
+- [x] Flood analysis reproduced on the Copernicus Data Space Ecosystem with openEO: reclaimed wetland floods 3.1× as often as converted vegetation (Earth Engine: about 4×) ([flood_s1](flood_s1/results_openeo_2026-12-17.md))
+- [x] AI demo: CNN vs Random Forest on Sentinel-2 patches, with statistical tests ([ai_demo](ai_demo/results.md))
 - [ ] Land-cover maps for 1986 and 2000
 - [ ] Accuracy assessment and area estimates
 - [ ] Change detection and dating of fill
